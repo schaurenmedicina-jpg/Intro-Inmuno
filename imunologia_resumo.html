@@ -1,0 +1,2614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inmunología – Resumen Editorial</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F2E8;
+    --ink: #1A1208;
+    --red: #C0392B;
+    --gold: #B8860B;
+    --rust: #8B3A2A;
+    --teal: #1E5F6B;
+    --light-teal: #D4EAF0;
+    --pale-gold: #F5EDD0;
+    --border: #D4C9A8;
+    --note-red: #ff0000;
+  }
+
+  body {
+    background: #3a3530;
+    font-family: 'Source Serif 4', Georgia, serif;
+    color: var(--ink);
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: var(--cream);
+    margin: 12mm auto;
+    padding: 18mm 18mm 22mm 18mm;
+    position: relative;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.45);
+    overflow: hidden;
+  }
+
+  /* Decorative corner accent */
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 52mm; height: 52mm;
+    background: linear-gradient(135deg, var(--teal) 0%, transparent 60%);
+    opacity: 0.10;
+    pointer-events: none;
+  }
+
+  .page::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 40mm; height: 40mm;
+    background: linear-gradient(315deg, var(--rust) 0%, transparent 60%);
+    opacity: 0.08;
+    pointer-events: none;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    border-bottom: 2.5px solid var(--ink);
+    padding-bottom: 5mm;
+    margin-bottom: 8mm;
+  }
+
+  .header-left .subject-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 2mm;
+  }
+
+  .header-left h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26pt;
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--ink);
+  }
+
+  .header-left h1 em {
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  .header-right {
+    text-align: right;
+  }
+
+  .header-right .author {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .header-right .subtitle {
+    font-size: 9pt;
+    color: #6B5B45;
+    margin-top: 1mm;
+    font-style: italic;
+  }
+
+  /* ── SECTION TITLES ── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17pt;
+    font-weight: 700;
+    color: var(--teal);
+    border-left: 4px solid var(--rust);
+    padding-left: 4mm;
+    margin: 7mm 0 4mm 0;
+    line-height: 1.2;
+  }
+
+  .sub-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--rust);
+    margin: 5mm 0 2mm 0;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── BODY TEXT ── */
+  .main-content {
+    width: 100%;
+    font-size: 10pt;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  p { margin-bottom: 3mm; }
+
+  sup.ref {
+    color: var(--note-red);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.5px;
+    font-weight: 700;
+  }
+
+  /* ── TRÍADA BOX ── */
+  .triada {
+    background: var(--pale-gold);
+    border: 1.5px solid var(--gold);
+    border-left: 5px solid var(--gold);
+    border-radius: 3px;
+    padding: 4mm 5mm;
+    margin: 5mm 0;
+  }
+
+  .triada-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.5px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2mm;
+  }
+
+  .triada-row {
+    display: flex;
+    gap: 3mm;
+    margin-bottom: 2mm;
+    align-items: flex-start;
+  }
+
+  .triada-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: var(--rust);
+    font-weight: 700;
+    min-width: 28mm;
+    padding-top: 1px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .triada-content {
+    font-size: 9.5pt;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .mnemotecnia {
+    display: inline-block;
+    background: var(--teal);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1mm 3mm;
+    border-radius: 2px;
+    letter-spacing: 2px;
+    margin-top: 1mm;
+  }
+
+  /* ── CLINICAL BLOCK ── */
+  .clinical {
+    background: #FDF0EE;
+    border: 1.5px solid var(--rust);
+    border-left: 5px solid var(--red);
+    border-radius: 3px;
+    padding: 4mm 5mm;
+    margin: 5mm 0;
+  }
+
+  .clinical-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.5px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 2mm;
+  }
+
+  .clinical-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--rust);
+    margin-bottom: 2mm;
+  }
+
+  .clinical-row {
+    display: flex;
+    gap: 3mm;
+    margin-bottom: 1.5mm;
+    align-items: flex-start;
+  }
+
+  .clinical-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: var(--red);
+    font-weight: 700;
+    min-width: 28mm;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-top: 1px;
+  }
+
+  .clinical-content {
+    font-size: 9.5pt;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  /* ── TABLE ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4mm 0;
+    font-size: 9pt;
+  }
+
+  .data-table th {
+    background: var(--teal);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 2.5mm 3mm;
+    text-align: left;
+  }
+
+  .data-table td {
+    padding: 2mm 3mm;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .data-table tr:nth-child(even) td {
+    background: #F0EAD9;
+  }
+
+  /* ── BULLET LIST ── */
+  .styled-list {
+    list-style: none;
+    margin: 3mm 0 3mm 2mm;
+  }
+
+  .styled-list li {
+    padding: 1mm 0 1mm 5mm;
+    border-left: 2px solid var(--border);
+    margin-bottom: 1.5mm;
+    font-size: 10pt;
+    line-height: 1.6;
+  }
+
+  .styled-list li::before {
+    content: '▸ ';
+    color: var(--teal);
+    font-size: 8pt;
+  }
+
+  /* ── FOOTNOTES ── */
+  .footnotes {
+    position: absolute;
+    bottom: 12mm;
+    left: 18mm;
+    right: 18mm;
+    border-top: 1px solid var(--border);
+    padding-top: 2mm;
+  }
+
+  .footnote-item {
+    font-size: 8px;
+    color: #6B5B45;
+    font-family: 'Source Serif 4', serif;
+    line-height: 1.5;
+    margin-bottom: 0.5mm;
+  }
+
+  .footnote-item sup {
+    color: var(--note-red);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7px;
+    font-weight: 700;
+  }
+
+  /* ── PAGE NUMBER ── */
+  .page-number {
+    position: absolute;
+    bottom: 6mm;
+    right: 18mm;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px dashed var(--border);
+    margin: 5mm 0;
+  }
+
+  /* ── TWO COLUMN ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+    margin: 4mm 0;
+  }
+
+  /* ── HIGHLIGHT BAND ── */
+  .highlight-band {
+    background: var(--light-teal);
+    border-left: 4px solid var(--teal);
+    padding: 3mm 4mm;
+    margin: 4mm 0;
+    font-size: 9.5pt;
+    line-height: 1.6;
+    border-radius: 2px;
+  }
+
+  /* ── COVER PAGE ── */
+  .cover-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 297mm;
+    background: var(--ink);
+    padding: 20mm 20mm 18mm 20mm;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover-page::before {
+    content: '';
+    position: absolute;
+    top: -30mm; right: -30mm;
+    width: 120mm; height: 120mm;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(30,95,107,0.5) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-page::after {
+    content: '';
+    position: absolute;
+    bottom: -20mm; left: -20mm;
+    width: 90mm; height: 90mm;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139,58,42,0.4) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-top { z-index: 1; }
+
+  .cover-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8mm;
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 52pt;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 0.95;
+    margin-bottom: 4mm;
+  }
+
+  .cover-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .cover-subtitle {
+    font-family: 'Source Serif 4', serif;
+    font-size: 13pt;
+    color: rgba(247,242,232,0.65);
+    font-style: italic;
+    line-height: 1.4;
+    max-width: 130mm;
+    margin-top: 5mm;
+  }
+
+  .cover-rule {
+    border: none;
+    border-top: 1.5px solid var(--gold);
+    margin: 8mm 0;
+    width: 50mm;
+  }
+
+  .cover-meta {
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid rgba(247,242,232,0.2);
+    padding-top: 5mm;
+  }
+
+  .cover-meta-left {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: rgba(247,242,232,0.5);
+    letter-spacing: 1.5px;
+    line-height: 1.8;
+  }
+
+  .cover-meta-right {
+    font-family: 'Playfair Display', serif;
+    font-size: 10pt;
+    color: var(--gold);
+    font-style: italic;
+    text-align: right;
+  }
+
+  .cover-center { z-index: 1; }
+
+  .cover-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4mm;
+    margin-top: 10mm;
+  }
+
+  .cover-pillar {
+    border: 1px solid rgba(184,134,11,0.4);
+    padding: 4mm;
+    border-radius: 2px;
+  }
+
+  .cover-pillar-n {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22pt;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 1mm;
+  }
+
+  .cover-pillar-label {
+    font-family: 'Source Serif 4', serif;
+    font-size: 8.5pt;
+    color: rgba(247,242,232,0.55);
+    font-style: italic;
+    line-height: 1.3;
+  }
+</style>
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA DE PORTADA
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="cover-page">
+    <div class="cover-top">
+      <div class="cover-eyebrow">Resumen Editorial · Ciencias Biomédicas</div>
+      <div class="cover-title">Inmu<em>no</em>logía</div>
+      <hr class="cover-rule">
+      <div class="cover-subtitle">Desde los fundamentos del sistema de defensa hasta la inmunidad adaptativa, la inflamación y las moléculas de reclutamiento celular.</div>
+    </div>
+
+    <div class="cover-center">
+      <div class="cover-pillars">
+        <div class="cover-pillar">
+          <div class="cover-pillar-n">25</div>
+          <div class="cover-pillar-label">Páginas de contenido técnico</div>
+        </div>
+        <div class="cover-pillar">
+          <div class="cover-pillar-n">∞</div>
+          <div class="cover-pillar-label">Tríadas de memoria integradas</div>
+        </div>
+        <div class="cover-pillar">
+          <div class="cover-pillar-n">Rx</div>
+          <div class="cover-pillar-label">Relaciones clínicas destacadas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-meta">
+      <div class="cover-meta-left">
+        AUTOR · ADRIEL ROCHA SCHAUREN<br>
+        COMPILADO POR · ASCH<br>
+        IDIOMA · ESPAÑOL
+      </div>
+      <div class="cover-meta-right">Portada</div>
+    </div>
+  </div>
+  <div class="page-number">Portada</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 1 — Introducción a la Inmunología
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Fundamentos</div>
+      <h1>Introducción<br>a la <em>Inmuno</em>logía</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Concepto y Origen Histórico</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <div class="section-title">Definición Técnica</div>
+    <p>La Inmunología se define como la rama de la medicina y la biología que estudia las células y moléculas responsables de la protección del organismo frente a enfermedades, principalmente de carácter infeccioso.<sup class="ref">[1]</sup> Este sistema de defensa resulta vital para la supervivencia del huésped en un entorno saturado de patógenos.</p>
+
+    <div class="section-title">Contexto Histórico: El Legado de Roma</div>
+    <p>El término proviene del latín <em>Immunitas</em>.<sup class="ref">[2]</sup> En la Antigua Roma, este concepto no era médico sino jurídico: definía la protección o exención de la que gozaban los senadores frente a procesos judiciales mientras ejercían su cargo.<sup class="ref">[1]</sup> La medicina adoptó este término para describir la "exención" del organismo frente a ataques de agentes externos.</p>
+
+    <p>En su sentido más amplio, la inmunología analiza la <strong>Respuesta Global</strong>, que incluye desde el encuentro inicial con lo extraño hasta las consecuencias finales, ya sean beneficiosas o patológicas.<sup class="ref">[1]</sup></p>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — El Escudo Inmunitario</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Estudio de las respuestas inmunomediadas y los mecanismos de defensa celular y molecular.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">Imagine el escudo de un senador romano (<em>Immunitas</em>) que no solo lo protege de leyes, sino que en el cuerpo bloquea físicamente a los invasores.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">P.E.C.</span> &nbsp;Protección · Especializada · Coordinada</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item"><sup>[1]</sup> Inmunología: Disciplina que estudia los mecanismos de defensa del organismo.</div>
+    <div class="footnote-item"><sup>[2]</sup> <em>Immunitas</em>: Término latino original que significa protección o exención legal.</div>
+  </div>
+  <div class="page-number">Página 1</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 2 — La Respuesta Inmunitaria
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Respuesta Inmunitaria</div>
+      <h1>La Respuesta<br><em>Inmu</em>nitaria</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Estímulos y Acción</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <div class="section-title">Concepto Central</div>
+    <p>La Respuesta Inmunitaria se define como la <strong>acción conjunta y coordinada de células y moléculas ante estímulos específicos.</strong><sup class="ref">[3]</sup> Su función principal es la defensa del organismo, pero también reacciona ante señales internas anormales.</p>
+
+    <div class="section-title">Estímulos Principales</div>
+    <p>El sistema inmunológico se activa ante tres categorías principales de estímulos:<sup class="ref">[1]</sup></p>
+
+    <ul class="styled-list">
+      <li><strong>Microbios Invasores:</strong> Bacterias, virus, hongos y parásitos.</li>
+      <li><strong>Sustancias Extrañas (no infecciosas):</strong> Alérgenos (polen, ácaros), toxinas y proteínas extrañas.</li>
+      <li><strong>Señales de Daño:</strong> Células propias alteradas, como células tumorales o dañadas por estrés mecánico o químico.<sup class="ref">[1]</sup></li>
+    </ul>
+
+    <div class="highlight-band">
+      Cualquier reacción ante estas moléculas se considera respuesta inmunitaria, <strong>independientemente</strong> de si la consecuencia final ayuda o daña al cuerpo.<sup class="ref">[1]</sup>
+    </div>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — Tipos de Amenazas</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Cualquier antígeno o patrón molecular que desencadene una reacción efectora.<sup class="ref">[3]</sup></span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">El sistema inmune es como una patrulla policial que busca intrusos (microbios), detecta maletas sospechosas (alérgenos) y vigila ciudadanos con conducta errática (células tumorales).</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">V.A.T.</span> &nbsp;Virus/Bacterias · Alérgenos · Tumores</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item"><sup>[3]</sup> Respuesta Inmunitaria: Proceso biológico de reconocimiento y neutralización de agentes extraños.</div>
+  </div>
+  <div class="page-number">Página 2</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 3 — Consecuencias de la Respuesta: Dualidad
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Inmunopatología</div>
+      <h1>Consecuencias:<br>La <em>Duali</em>dad</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Fisiológico vs. Patológico</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>El sistema inmunitario opera bajo un mecanismo común de defensa, pero sus resultados pueden ser drásticamente diferentes. Esta <strong>Dualidad</strong> es el eje central de la inmunopatología.<sup class="ref">[4]</sup></p>
+
+    <div class="two-col">
+      <div>
+        <div class="sub-title">1. Consecuencias Fisiológicas ✓</div>
+        <p>Cuando el sistema funciona correctamente, el resultado es <strong>Protección y Salud:</strong></p>
+        <ul class="styled-list">
+          <li>Eliminación efectiva de patógenos (bacterias, virus).</li>
+          <li>Limpieza de detritus celulares y reparación de tejidos.<sup class="ref">[1]</sup></li>
+          <li>Mantenimiento del estado homeostático.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="sub-title">2. Consecuencias Patológicas ✗</div>
+        <p>Si la respuesta es excesiva, crónica o mal dirigida, se produce <strong>Lesión Tisular:</strong><sup class="ref">[1]</sup></p>
+        <ul class="styled-list">
+          <li><strong>Autoinmunidad:</strong> ataque al tejido propio sano.<sup class="ref">[4]</sup></li>
+          <li><strong>Hipersensibilidad:</strong> respuesta desproporcionada a sustancias inofensivas.</li>
+          <li><strong>Inflamación Excesiva:</strong> sepsis o SIRS.<sup class="ref">[3]</sup></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — El Puente Conceptual</div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">El sistema inmune es un lanzallamas: en el lugar correcto quema la basura (infección), pero si se desvía, quema la casa (tejido propio).</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">F.I.P.</span> &nbsp;Fisiológico=Protege · Independiente de consecuencia · Patológico=Daña</span>
+      </div>
+    </div>
+
+    <div class="clinical">
+      <div class="clinical-title">▸ Relación Clínica</div>
+      <div class="clinical-name">Autoinmunidad (Lupus / Artritis Reumatoide)</div>
+      <div class="clinical-row">
+        <span class="clinical-label">Mecanismo</span>
+        <span class="clinical-content">Fallo de tolerancia: el sistema ataca tejidos propios sanos generando inflamación crónica y autoanticuerpos.</span>
+      </div>
+      <div class="clinical-row">
+        <span class="clinical-label">Medicamento</span>
+        <span class="clinical-content">Inmunosupresores y moduladores de citocinas.</span>
+      </div>
+      <div class="clinical-row">
+        <span class="clinical-label">Tríada Clínica</span>
+        <span class="clinical-content">Presencia de autoanticuerpos · Inflamación crónica · Pérdida de función tisular.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item"><sup>[4]</sup> Dualidad: Propiedad del sistema inmune de generar efectos tanto curativos como lesivos.</div>
+  </div>
+  <div class="page-number">Página 3</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 4 — El Proceso Inflamatorio
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Inflamación</div>
+      <h1>El Proceso<br><em>Inflama</em>torio</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Signos y Fisiopatología</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>La Inflamación es un conjunto de eventos fisiológicos que actúan como respuesta ante infecciones, lesiones tisulares o disfunción celular.<sup class="ref">[3]</sup> Su propósito es la <strong>defensa, la reparación y el retorno al equilibrio</strong> (homeostasis).</p>
+
+    <div class="section-title">Signos Cardinales de la Inflamación</div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Signo</th>
+          <th>Causa Fisiopatológica</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Eritema / Rubor</strong></td>
+          <td>Zona enrojecida por acumulación de sangre y mediadores.</td>
+        </tr>
+        <tr>
+          <td><strong>Tumor / Edema</strong></td>
+          <td>Aumento de tamaño por acumulación de exudado.<sup class="ref">[5]</sup></td>
+        </tr>
+        <tr>
+          <td><strong>Calor</strong></td>
+          <td>Por aumento de sangre y mayor metabolismo en la zona.</td>
+        </tr>
+        <tr>
+          <td><strong>Dolor</strong></td>
+          <td>Irritación de fibras sensitivas y tensión por edema.</td>
+        </tr>
+        <tr>
+          <td><strong>Pérdida de Función</strong></td>
+          <td>Consecuencia final de la lesión (añadido por Virchow).<sup class="ref">[3]</sup></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="clinical">
+      <div class="clinical-title">▸ Observación Clínica</div>
+      <div class="clinical-name">Sepsis</div>
+      <div class="clinical-row">
+        <span class="clinical-label">Definición</span>
+        <span class="clinical-content">Respuesta inflamatoria sistémica descontrolada ante una infección grave que provoca fallo multiorgánico.<sup class="ref">[3]</sup></span>
+      </div>
+      <div class="clinical-row">
+        <span class="clinical-label">Medicamento</span>
+        <span class="clinical-content">Antibióticos de amplio espectro y soporte hemodinámico.</span>
+      </div>
+      <div class="clinical-row">
+        <span class="clinical-label">Tríada Clínica</span>
+        <span class="clinical-content">Hipotensión · Alteración del estado mental · Taquipnea</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item"><sup>[5]</sup> Exudado: Líquido extravascular con alta concentración de proteínas y restos celulares.</div>
+  </div>
+  <div class="page-number">Página 4</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 5 — Clasificaciones de la Inflamación
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Inflamación</div>
+      <h1>Clasificaciones<br>de la <em>Inflama</em>ción</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Duración y Localización</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <div class="section-title">1. Según la Duración</div>
+    <p>Este es el criterio más relevante en la práctica clínica diaria:<sup class="ref">[3]</sup></p>
+
+    <div class="two-col">
+      <div>
+        <div class="sub-title">Inflamación Aguda</div>
+        <ul class="styled-list">
+          <li>Inicio rápido.</li>
+          <li>Duración corta (termina generalmente en <strong>15 días</strong>).<sup class="ref">[3]</sup></li>
+          <li>Predominan <strong>neutrófilos</strong>.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="sub-title">Inflamación Crónica</div>
+        <ul class="styled-list">
+          <li>Dura <strong>más de 15 días</strong>.</li>
+          <li>Proceso prolongado de daño y reparación simultánea.<sup class="ref">[3]</sup></li>
+          <li>Predominan <strong>macrófagos y linfocitos</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-title">2. Según la Localización</div>
+    <p>Se utiliza el sufijo <strong>-itis</strong> para nombrar el lugar de la inflamación:<sup class="ref">[3]</sup> Amigdalitis (amígdalas), Traqueítis (tráquea), Ileítis (íleon).</p>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — Las "Itis"</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Nomenclatura anatómica de la inflamación mediante el sufijo -itis.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">Ponerle el apellido "Itis" a cada órgano es como ponerle una alarma de incendio específica a cada habitación.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">A.C.</span> &nbsp;Aguda-Quince · Crónica-Continúa</span>
+      </div>
+    </div>
+
+    <div class="clinical">
+      <div class="clinical-title">▸ Observación Clínica</div>
+      <div class="clinical-name">Gota (Artritis por Uratos)</div>
+      <div class="clinical-row">
+        <span class="clinical-label">Mecanismo</span>
+        <span class="clinical-content">Inflamación intrínseca causada por el depósito de cristales de urato en las articulaciones.<sup class="ref">[3]</sup></span>
+      </div>
+      <div class="clinical-row">
+        <span class="clinical-label">Medicamento</span>
+        <span class="clinical-content">Colchicina o Alopurinol.</span>
+      </div>
+      <div class="clinical-row">
+        <span class="clinical-label">Tríada Clínica</span>
+        <span class="clinical-content">Dolor articular agudo · Inflamación de la 1ª metatarsofalángica (Podagra) · Hiperuricemia.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item"><sup>[3]</sup> -itis: Sufijo médico que indica inflamación de un tejido u órgano.</div>
+  </div>
+  <div class="page-number">Página 5</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 6 — Inflamación Exudativa I: Serosa y Fibrinosa
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Inflamación Exudativa</div>
+      <h1>Exudativa I:<br><em>Serosa</em> y Fibrinosa</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Tipos de Exudado Inflamatorio</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>La inflamación exudativa es la fase donde predomina la salida de líquidos, proteínas y células hacia el espacio extravascular. Se caracteriza por un aumento de la permeabilidad y la migración de polimorfonucleares.</p>
+
+    <div class="section-title">1. Inflamación Serosa</div>
+    <p>Consiste en un exudado <strong>muy líquido y abundante, pobre en células y proteínas</strong> (bajo contenido de fibrinógeno). Se vierte frecuentemente en cavidades como la pleura o el peritoneo.</p>
+
+    <div class="highlight-band">
+      <strong>Inflamación Catarral:</strong> Es el nombre que recibe la inflamación serosa cuando afecta específicamente a las <em>mucosas</em>.
+    </div>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — El Exudado Seroso</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Acumulación de líquido acuoso derivado del suero o de la secreción de células mesoteliales.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">Es como el líquido de una ampolla por quemadura: transparente y fluido, sin "espesor".</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">C.A.P.</span> &nbsp;Cavidades · Acuoso · Pocas proteínas</span>
+      </div>
+    </div>
+
+    <div class="section-title">2. Inflamación Fibrinosa</div>
+    <p>Es un proceso <strong>más agresivo</strong> donde la permeabilidad vascular permite la salida de moléculas grandes como el fibrinógeno. Al salir, este se convierte en <strong>fibrina</strong>, formando redes en superficies serosas, mucosas u órganos sólidos.</p>
+
+    <p>En las mucosas, la fibrina se mezcla con restos necróticos formando <strong>pseudomembranas</strong>. Estas son peligrosas porque pueden obstruir conductos y causar hemorragias al desprenderse.</p>
+
+    <div class="clinical">
+      <div class="clinical-title">▸ Relación Clínica</div>
+      <div class="clinical-name">Pericarditis Fibrinosa</div>
+      <div class="clinical-row">
+        <span class="clinical-label">Mecanismo</span>
+        <span class="clinical-content">Depósito de fibrina en el pericardio, creando una superficie rugosa característica ("corazón en pan con mantequilla").</span>
+      </div>
+      <div class="clinical-row">
+        <span class="clinical-label">Signo clave</span>
+        <span class="clinical-content">Frote pericárdico a la auscultación.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item">Exudativa: Tipo de inflamación donde el rasgo dominante es el exudado inflamatorio.</div>
+    <div class="footnote-item">Catarral: Variedad de inflamación serosa que ocurre en las membranas mucosas.</div>
+    <div class="footnote-item">Fibrinógeno: Proteína precursora de la fibrina; su presencia indica lesión vascular severa.</div>
+  </div>
+  <div class="page-number">Página 6</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 7 — Inflamación Purulenta, Hemorrágica y Pútrida
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Inflamación Exudativa</div>
+      <h1>Exudativa II:<br><em>Purulenta</em>, Hemorrágica<br>y Pútrida</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Variantes Morfológicas Críticas</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>La naturaleza del agente causal y la intensidad de la respuesta determinan variantes morfológicas críticas para el diagnóstico.</p>
+
+    <div class="section-title">3. Inflamación Purulenta (Supurativa)</div>
+    <p>El elemento central es el <strong>Pus</strong>: una mezcla de tejido necrótico, enzimas lisosomales de polimorfonucleares y los propios leucocitos. Generalmente es causada por <strong>bacterias piogénicas</strong>.</p>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>Variedad</th><th>Características</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Catarro purulento</strong></td><td>En mucosas con exudado purulento.</td></tr>
+        <tr><td><strong>Empiema</strong></td><td>Pus en cavidades corporales (pleura, articulación).</td></tr>
+        <tr><td><strong>Flemón</strong></td><td>Difusión del pus por tejidos, sin límites definidos.</td></tr>
+        <tr><td><strong>Absceso</strong></td><td>Colección localizada de pus, con cápsula.</td></tr>
+        <tr><td><strong>Úlcera</strong></td><td>Pérdida de sustancia con exposición del tejido subyacente.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — Variedades de la Supuración</div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">El pus es el residuo de una batalla campal: escombros (necrosis) y soldados caídos (neutrófilos).</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">P.I.O.</span> &nbsp;Pus · Infección bacteriana · Opaco</span>
+      </div>
+    </div>
+
+    <div class="section-title">4. Inflamación Hemorrágica</div>
+    <p>El exudado se mezcla con abundantes hematíes por rotura de vasos. Indica una lesión vascular severa.</p>
+
+    <div class="section-title">5. Inflamación Pútrida</div>
+    <p>Causada por bacterias anaerobias que producen gases y el pigmento <strong>verdoglobina</strong> (derivado de hemoglobina), responsable del color verde característico y del olor fétido.</p>
+
+    <div class="clinical">
+      <div class="clinical-title">▸ Relación Clínica</div>
+      <div class="clinical-name">Pancreatitis Hemorrágica</div>
+      <div class="clinical-row">
+        <span class="clinical-label">Mecanismo</span>
+        <span class="clinical-content">Salida de enzimas pancreáticas al intersticio que dañan las paredes vasculares, provocando hemorragia masiva.</span>
+      </div>
+      <div class="clinical-row">
+        <span class="clinical-label">Medicamento</span>
+        <span class="clinical-content">Analgésicos opioides y manejo de shock.</span>
+      </div>
+      <div class="clinical-row">
+        <span class="clinical-label">Tríada Clínica</span>
+        <span class="clinical-content">Dolor abdominal severo · Equimosis periumbilical (Cullen) · Náuseas/Vómitos</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item">Piogénicas: Bacterias (como estafilococos) que inducen la formación de pus.</div>
+    <div class="footnote-item">Verdoglobina: Pigmento derivado de la hemoglobina que da el color verde a la putrefacción.</div>
+  </div>
+  <div class="page-number">Página 7</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 8 — El Mapa del Reclutamiento de Leucocitos
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Reclutamiento Leucocitario</div>
+      <h1>El Mapa del<br><em>Recluta</em>miento</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Pasos Críticos de la Migración</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>Para combatir el daño, los leucocitos deben migrar desde la sangre hacia los tejidos afectados en una <strong>secuencia de pasos lógicos y regulados</strong>.</p>
+
+    <div class="section-title">Pasos Críticos del Reclutamiento</div>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>#</th><th>Paso</th><th>Mediador / Receptor</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1</strong></td>
+          <td><strong>Reconocimiento y Alerta</strong></td>
+          <td>Macrófagos y mastocitos detectan daño mediante receptores PRR.<sup class="ref">[*]</sup></td>
+        </tr>
+        <tr>
+          <td><strong>2</strong></td>
+          <td><strong>Activación Endotelial</strong></td>
+          <td>Liberación de citocinas (TNF, IL-1) que activan el recubrimiento vascular.</td>
+        </tr>
+        <tr>
+          <td><strong>3</strong></td>
+          <td><strong>Rodamiento (Rolling)</strong></td>
+          <td>Selectinas: adhesión débil, la célula rueda sobre el endotelio.</td>
+        </tr>
+        <tr>
+          <td><strong>4</strong></td>
+          <td><strong>Adhesión Firme y Diapédesis</strong></td>
+          <td>Integrinas (LFA-1, VLA-4): detención total y paso a través del endotelio.</td>
+        </tr>
+        <tr>
+          <td><strong>5</strong></td>
+          <td><strong>Quimiotaxis</strong></td>
+          <td>Quimiocinas: guían al leucocito hacia el foco exacto del daño.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — La Migración Celular</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Proceso de tránsito leucocitario desde las vénulas poscapilares hacia el tejido extravascular.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">Un coche en autopista que ve una señal de salida (Alerta), reduce velocidad (Rodamiento), frena (Adhesión) y entra al garaje (Diapédesis).</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">R.A.T.Q.</span> &nbsp;Rodamiento · Adhesión · Transmigración · Quimiotaxis</span>
+      </div>
+    </div>
+
+    <div class="highlight-band">
+      Si este proceso se descontrola, el exceso de reclutamiento daña tejidos sanos, requiriendo intervención farmacológica (antiinflamatorios, corticosteroides).
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item"><sup>[*]</sup> PRR (Pattern Recognition Receptors): Receptores que detectan patrones moleculares de patógenos (PAMPs).</div>
+    <div class="footnote-item">Diapédesis: Paso de los elementos formes de la sangre a través de las paredes de los vasos.</div>
+  </div>
+  <div class="page-number">Página 8</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 9 — Moléculas de Adhesión I: Las Selectinas
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Moléculas de Adhesión</div>
+      <h1>Adhesión I:<br>Las <em>Selec</em>tinas</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Rodamiento Inicial</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>Las selectinas son las moléculas responsables del <strong>rodamiento inicial</strong>. Se unen a hidratos de carbono en la membrana plasmática de los leucocitos mediante <strong>uniones de baja afinidad</strong>.<sup class="ref">[†]</sup></p>
+
+    <div class="section-title">Tipos de Selectinas y Expresión</div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Selectina</th>
+          <th>Localización / Estímulo</th>
+          <th>Ligando</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Selectina P (CD62P)</strong></td>
+          <td>Endotelio. Activada rápidamente por histamina o trombina.</td>
+          <td>Sialil Lewis X en PSGL-1.</td>
+        </tr>
+        <tr>
+          <td><strong>Selectina E (CD62E)</strong></td>
+          <td>Endotelio. Sintetizada por respuesta a TNF e IL-1.</td>
+          <td>Sialil Lewis X (CLA-1).</td>
+        </tr>
+        <tr>
+          <td><strong>Selectina L (CD62L)</strong></td>
+          <td>Se expresa en leucocitos (neutrófilos, monocitos, linfocitos).</td>
+          <td>Sialomucinas (GlyCAM-1, CD34) en el endotelio.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — Dinámica de las Selectinas</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Lectinas de membrana que median la adhesión reversible inicial.<sup class="ref">[†]</sup></span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">Son como el "Velcro" que permite que una pelota ruede pero no se aleje de la superficie.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">P.E.L.</span> &nbsp;Plaquetaria/Rápida · Endotelial/Lenta · Leucocitaria</span>
+      </div>
+    </div>
+
+    <div class="highlight-band">
+      <strong>Punto clave:</strong> La Selectina P es la más rápida (minutos), pues ya está preformada en los gránulos de Weibel-Palade del endotelio. La Selectina E requiere síntesis nueva (horas).
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item"><sup>[†]</sup> Afinidad Baja: Unión débil que permite el movimiento (rodamiento) bajo la fuerza del flujo sanguíneo.</div>
+    <div class="footnote-item">Histamina: Mediador químico que induce la redistribución inmediata de Selectina P.</div>
+    <div class="footnote-item">Sialil Lewis X: Estructura glucídica específica que actúa como receptor para selectinas.</div>
+  </div>
+  <div class="page-number">Página 9</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 10 — Moléculas de Adhesión II: Las Integrinas
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Moléculas de Adhesión</div>
+      <h1>Adhesión II:<br>Las <em>Integri</em>nas</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Adhesión Firme y Señalización</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>Las integrinas son <strong>proteínas heterodiméricas</strong> (cadenas alfa y beta) que permiten la <strong>adhesión firme</strong> y el desplazamiento final de los leucocitos.</p>
+
+    <div class="section-title">Regulación de la Afinidad (Inside-Out)</div>
+    <p>A diferencia de otras moléculas, las integrinas <strong>cambian su estructura física</strong> para aumentar su fuerza de unión ante una señal:</p>
+
+    <div class="two-col">
+      <div>
+        <div class="sub-title">Estado Inactivo (Baja Afinidad)</div>
+        <p>La molécula está <strong>encorvada</strong>, con sus cabezas globulares cerca de la membrana. No puede unirse al ligando.</p>
+      </div>
+      <div>
+        <div class="sub-title">Estado Activado (Alta Afinidad)</div>
+        <p>Señales de quimiocinas o antígenos <strong>"enderezan"</strong> la integrina, permitiendo la unión fuerte a ligandos endoteliales (ICAM-1, VCAM-1).</p>
+      </div>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Integrina</th>
+          <th>Célula que la expresa</th>
+          <th>Ligando Endotelial</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>LFA-1 (CD11a/CD18)</strong></td>
+          <td>Neutrófilos, Monocitos, Linfocitos</td>
+          <td>ICAM-1 e ICAM-2</td>
+        </tr>
+        <tr>
+          <td><strong>VLA-4 (CD49d/CD29)</strong></td>
+          <td>Monocitos, Linfocitos T</td>
+          <td>VCAM-1</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — Integrinas</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Receptores de superficie que integran señales externas con cambios en el citoesqueleto.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">Una mano plegada que, al recibir una orden, se estira para agarrar firmemente una barandilla (endotelio).</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">I.N.T.A.</span> &nbsp;Inmoviliza · Neutrófilos · Transmigra · Alta afinidad</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item">Heterodimérica: Proteína formada por dos subunidades diferentes (alfa y beta).</div>
+    <div class="footnote-item">Inside-Out: Proceso donde señales intracelulares activan la adhesividad extracelular.</div>
+    <div class="footnote-item">ICAM-1: Molécula de adhesión intercelular-1, ligando principal de LFA-1.</div>
+  </div>
+  <div class="page-number">Página 10</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 11 — Quimiocinas: Los Guías Moleculares
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Quimiotaxis</div>
+      <h1>Quimiocinas:<br>Los <em>Guías</em> Moleculares</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Clasificación y Función</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>Las quimiocinas son una familia de <strong>citocinas quimiotácticas</strong> (polipéptidos pequeños de 8 a 12 kDa) que contienen dos asas disulfuro y cuatro residuos de cisteína.<sup class="ref">[25]</sup> Son esenciales para guiar a los leucocitos hacia los sitios exactos de infección o daño tisular.<sup class="ref">[26]</sup></p>
+
+    <div class="section-title">Clasificación Estructural</div>
+    <p>Se dividen en cuatro familias según la disposición de los primeros dos residuos de cisteína cerca del extremo amino terminal:<sup class="ref">[27]</sup></p>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>Familia</th><th>Característica estructural</th><th>Célula atraída</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CC (β)</strong></td>
+          <td>Cisteínas adyacentes (ej. CCL2).</td>
+          <td>Monocitos y linfocitos.<sup class="ref">[28]</sup></td>
+        </tr>
+        <tr>
+          <td><strong>CXC (α)</strong></td>
+          <td>Cisteínas separadas por un aminoácido (ej. CXCL8/IL-8). Motivo ELR.<sup class="ref">[27]</sup></td>
+          <td>Neutrófilos (con motivo ELR).</td>
+        </tr>
+        <tr>
+          <td><strong>C</strong></td>
+          <td>Solo una cisteína en el extremo amino.</td>
+          <td>Linfocitos T.</td>
+        </tr>
+        <tr>
+          <td><strong>CX3C</strong></td>
+          <td>Tres aminoácidos entre las cisteínas.<sup class="ref">[27]</sup></td>
+          <td>Células NK y monocitos.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — Las Quimiocinas</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Proteínas de señalización que regulan el tráfico celular mediante gradientes de concentración.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">"Migas de pan" químicas que los leucocitos olfatean para encontrar el camino en un bosque denso (matriz extracelular).</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">C.X.C.</span> &nbsp;Cisteína · X-aminoácido · Cisteína = Imán de neutrófilos</span>
+      </div>
+    </div>
+
+    <p>Además de la migración, las quimiocinas se unen a los <strong>glucosaminoglucanos</strong> de las células endoteliales para presentarse a los leucocitos que ruedan, activando sus integrinas.<sup class="ref">[29]</sup></p>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item"><sup>[25]</sup> Quimiocinas: Derivado de "citocinas quimiotácticas".</div>
+    <div class="footnote-item"><sup>[27]</sup> ELR: Motivo de aminoácidos (Ácido glutámico-Leucina-Arginina) esencial para reclutar neutrófilos.</div>
+    <div class="footnote-item"><sup>[29]</sup> Glucosaminoglucanos: Polisacáridos complejos que retienen quimiocinas en la superficie vascular.</div>
+  </div>
+  <div class="page-number">Página 11</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 12 — Receptores y Producción de Quimiocinas
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Quimiotaxis</div>
+      <h1>Receptores de<br><em>Quimio</em>cinas</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">GPCR y Producción</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>Para responder a las quimiocinas, los leucocitos utilizan <strong>receptores de quimiocinas</strong> pertenecientes a la superfamilia de receptores con <strong>siete dominios transmembrana acoplados a proteínas G</strong> (GPCR).<sup class="ref">[30]</sup></p>
+
+    <div class="section-title">Dinámica de los Receptores</div>
+    <ul class="styled-list">
+      <li><strong>Especificidad Solapada:</strong> Un solo receptor puede unirse a varias quimiocinas de la misma familia, y una quimiocina puede activar múltiples receptores.<sup class="ref">[31]</sup></li>
+      <li><strong>Expresión Celular:</strong> Se expresan en todos los leucocitos; los linfocitos T presentan la mayor diversidad y número de receptores.<sup class="ref">[31]</sup></li>
+    </ul>
+
+    <div class="section-title">Producción e Inducción</div>
+    <p>Las quimiocinas son producidas por leucocitos en respuesta al reconocimiento de microbios e inflamación (citocinas como TNF e IL-1).<sup class="ref">[32]</sup> También existen quimiocinas <strong>"homeostáticas"</strong> que se producen de forma basal para organizar la arquitectura de los ganglios linfáticos.<sup class="ref">[33]</sup></p>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — El Receptor GPCR</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Receptor de siete hélices alfa que inicia señales intracelulares (JAK/STAT y G-proteína) tras la unión del ligando.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">Una antena de radio con 7 canales; cuando recibe la señal adecuada, activa la maquinaria interna de la célula para que empiece a caminar.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">7-G</span> &nbsp;7 pasos por la membrana acoplados a proteína G</span>
+      </div>
+    </div>
+
+    <div class="clinical">
+      <div class="clinical-title">▸ Dato Crítico: Receptores y VIH</div>
+      <div class="clinical-name">Correceptores CCR5 y CXCR4</div>
+      <div class="clinical-row">
+        <span class="clinical-label">Mecanismo</span>
+        <span class="clinical-content">Los receptores CCR5 y CXCR4 actúan como correceptores necesarios para que el virus del VIH entre en los linfocitos T y macrófagos.<sup class="ref">[30]</sup></span>
+      </div>
+      <div class="clinical-row">
+        <span class="clinical-label">Relevancia</span>
+        <span class="clinical-content">Personas con mutación delta-32 en CCR5 son resistentes a la infección por VIH. Base de terapias de inhibición de entrada.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item"><sup>[30]</sup> GPCR: G Protein-Coupled Receptors. La vía de señalización más común en farmacología.</div>
+    <div class="footnote-item"><sup>[32]</sup> TNF e IL-1: Los principales inductores de la respuesta inflamatoria aguda.</div>
+  </div>
+  <div class="page-number">Página 12</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 13 — Resumen del Reclutamiento: Cascada Completa
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Reclutamiento</div>
+      <h1>La Cascada<br><em>Com</em>pleta</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Resumen Integrado del Reclutamiento</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>El reclutamiento es una <strong>interacción secuencial</strong> entre el leucocito y la célula endotelial que garantiza que las células de defensa lleguen solo donde se necesitan.<sup class="ref">[34]</sup></p>
+
+    <div class="section-title">Secuencia de Eventos</div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Paso</th>
+          <th>Mediador Clave</th>
+          <th>Efecto Fisiológico</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Rodadura</strong></td>
+          <td>Selectinas (P, E, L)</td>
+          <td>Adhesión débil; la célula "frena" pero sigue moviéndose.<sup class="ref">[34]</sup></td>
+        </tr>
+        <tr>
+          <td><strong>Activación</strong></td>
+          <td>Quimiocinas</td>
+          <td>Cambio conformacional de integrinas a Alta Afinidad.<sup class="ref">[34]</sup></td>
+        </tr>
+        <tr>
+          <td><strong>Adhesión Estable</strong></td>
+          <td>Integrinas (LFA-1, VLA-4)</td>
+          <td>Detención total del leucocito sobre el endotelio activado.<sup class="ref">[34]</sup></td>
+        </tr>
+        <tr>
+          <td><strong>Transmigración</strong></td>
+          <td>Ig-superfamilia / PECAM-1</td>
+          <td>Paso a través de las uniones intercelulares (Diapédesis).<sup class="ref">[34]</sup></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — El Control de Tráfico</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Serie coordinada de interacciones moleculares que permiten la salida selectiva de leucocitos hacia focos de daño.<sup class="ref">[34]</sup></span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">Un avión que despliega el tren de aterrizaje (selectinas), toca pista (rodadura), activa los frenos totales (integrinas) y sale por la puerta de desembarque (diapédesis).</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">R.A.D.T.</span> &nbsp;Rodamiento · Activación · Detención · Transmigración</span>
+      </div>
+    </div>
+
+    <div class="clinical">
+      <div class="clinical-title">▸ Relevancia Clínica</div>
+      <div class="clinical-name">Deficiencia de Adhesión Leucocitaria (LAD)</div>
+      <div class="clinical-row">
+        <span class="clinical-label">Mecanismo</span>
+        <span class="clinical-content">Trastorno genético donde faltan integrinas (especialmente CD18), impidiendo que los leucocitos lleguen a los focos infecciosos.</span>
+      </div>
+      <div class="clinical-row">
+        <span class="clinical-label">Consecuencia</span>
+        <span class="clinical-content">Infecciones bacterianas recurrentes y severas desde la infancia, con leucocitosis marcada en sangre.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item"><sup>[34]</sup> Cascada de Adhesión: Necesidad de que ocurran todos los pasos en orden para el éxito migratorio.</div>
+  </div>
+  <div class="page-number">Página 13</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 14 — Inmunidad Innata
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Inmunidad Innata</div>
+      <h1>Inmunidad<br><em>Innata</em></h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">El Sistema de Protección Inmediato</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>La Inmunidad Innata (o inespecífica) es el conjunto de mecanismos de defensa que existen <strong>antes de que ocurra la infección</strong>. Es la primera línea de protección, actuando en minutos u horas tras el encuentro con el patógeno.<sup class="ref">[36]</sup></p>
+
+    <div class="section-title">Componentes Principales</div>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>Componente</th><th>Descripción</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Barreras Físicas y Químicas</strong></td>
+          <td>Piel, epitelio de mucosas y moléculas antimicrobianas (defensinas).<sup class="ref">[37]</sup></td>
+        </tr>
+        <tr>
+          <td><strong>Células Fagocíticas</strong></td>
+          <td>Neutrófilos y macrófagos que engullen y destruyen invasores.<sup class="ref">[37]</sup></td>
+        </tr>
+        <tr>
+          <td><strong>Células Centinela</strong></td>
+          <td>Células dendríticas y mastocitos que detectan el peligro y coordinan la respuesta.<sup class="ref">[38]</sup></td>
+        </tr>
+        <tr>
+          <td><strong>Proteínas Sanguíneas</strong></td>
+          <td>Sistema del complemento y otros mediadores de la inflamación.<sup class="ref">[37]</sup></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — Inmunidad Innata</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Respuesta inmunitaria rápida, mediada por receptores codificados en línea germinal (no cambian).<sup class="ref">[37]</sup></span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">Son las murallas y los guardias de ronda de un castillo: siempre están ahí y reaccionan igual ante cualquier extraño, sin importar quién sea.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">R.I.G.</span> &nbsp;Rápida · Inmediata · Generalizada</span>
+      </div>
+    </div>
+
+    <div class="highlight-band">
+      A diferencia de la inmunidad adaptativa, la innata <strong>no posee memoria inmunológica significativa</strong> y reconoce estructuras compartidas por grupos de microbios (<strong>PAMPs</strong>).<sup class="ref">[39]</sup>
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item"><sup>[36]</sup> Inespecífica: La respuesta no se adapta a un antígeno particular, sino a patrones comunes.</div>
+    <div class="footnote-item"><sup>[37]</sup> Línea germinal: Receptores cuyos genes se heredan directamente y no sufren recombinación.</div>
+    <div class="footnote-item"><sup>[39]</sup> PAMPs: Pathogen-Associated Molecular Patterns. Patrones moleculares conservados en grupos de microbios.</div>
+  </div>
+  <div class="page-number">Página 14</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 15 — Células de la Inmunidad Innata
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Inmunidad Innata</div>
+      <h1>Células de la<br><em>Inmunidad</em> Innata</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Funciones y Especializaciones</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>Las células del sistema innato están especializadas en funciones de <strong>vigilancia, ataque directo y comunicación</strong> con el sistema adaptativo.<sup class="ref">[40]</sup></p>
+
+    <div class="section-title">1. Fagocitos: La Fuerza de Choque</div>
+    <div class="two-col">
+      <div>
+        <div class="sub-title">Neutrófilos</div>
+        <ul class="styled-list">
+          <li>Los más abundantes en sangre.</li>
+          <li>Primeros en llegar al foco infeccioso.</li>
+          <li>Destruyen microbios mediante <strong>explosión oxidativa</strong>.<sup class="ref">[41]</sup></li>
+        </ul>
+      </div>
+      <div>
+        <div class="sub-title">Macrófagos</div>
+        <ul class="styled-list">
+          <li>Derivados de monocitos circulantes.</li>
+          <li>Coordinan el ataque celular.</li>
+          <li>Reparan tejidos dañados.<sup class="ref">[41]</sup></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-title">2. Células NK (Natural Killer)</div>
+    <p>Linfocitos de la inmunidad innata que destruyen células del propio cuerpo que han sido <strong>infectadas por virus</strong> o que se han vuelto <strong>tumorales</strong>.<sup class="ref">[41]</sup></p>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — Células NK</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Linfocitos que inducen apoptosis en células diana sin necesidad de reconocimiento de antígeno específico.<sup class="ref">[41]</sup></span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">Son como inspectores de calidad: si una célula no muestra su "identificación correcta" (MHC-I), la NK la elimina por seguridad.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">N.K.</span> &nbsp;No necesitan Konocimiento previo</span>
+      </div>
+    </div>
+
+    <div class="section-title">3. Células Dendríticas: El Puente</div>
+    <p>Son las <strong>Células Presentadoras de Antígeno (APC)</strong> más potentes. Capturan el antígeno, viajan a los ganglios linfáticos y "muestran" el peligro a los linfocitos T para iniciar la inmunidad adaptativa.<sup class="ref">[42]</sup></p>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item"><sup>[41]</sup> Apoptosis: Muerte celular programada, proceso limpio que no genera inflamación adicional.</div>
+    <div class="footnote-item"><sup>[42]</sup> APC: Antigen Presenting Cells. Esenciales para activar la respuesta de los linfocitos.</div>
+  </div>
+  <div class="page-number">Página 15</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 16 — Estructura y Composición de las Integrinas
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Integrinas</div>
+      <h1>Estructura de<br>las <em>Integri</em>nas</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Composición Heterodimérica</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>Las integrinas son proteínas de superficie celular fundamentales para la <strong>adhesión entre células y con la matriz extracelular</strong>.<sup class="ref">[1]</sup> Su estructura compleja permite la transmisión de señales en ambos sentidos de la membrana plasmática.</p>
+
+    <div class="section-title">Composición Heterodimérica</div>
+    <p>Están formadas por dos subunidades unidas de forma no covalente:<sup class="ref">[1]</sup></p>
+
+    <div class="two-col">
+      <div>
+        <div class="sub-title">Subunidad Alfa (α)</div>
+        <ul class="styled-list">
+          <li>Existen <strong>más de 15 tipos</strong> diferentes.</li>
+          <li>Determina la especificidad de unión al ligando.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="sub-title">Subunidad Beta (β)</div>
+        <ul class="styled-list">
+          <li>Existen <strong>7 tipos</strong> identificados.</li>
+          <li>Conecta con el citoesqueleto intracelular.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-band">
+      Las combinaciones α/β dan lugar a <strong>más de 30 tipos de integrinas funcionales</strong>.<sup class="ref">[2]</sup>
+    </div>
+
+    <div class="section-title">Dominios Estructurales</div>
+    <table class="data-table">
+      <thead>
+        <tr><th>Dominio</th><th>Función Crítica</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Extracelular</strong></td>
+          <td>Cabezas globulares responsables de la unión específica a ligandos (ICAM, VCAM).<sup class="ref">[2]</sup></td>
+        </tr>
+        <tr>
+          <td><strong>Citoplasmático</strong></td>
+          <td>Interactúa con el citoesqueleto (vinculina, talina, actina) para coordinar el movimiento.<sup class="ref">[2]</sup></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — Anatomía de la Integrina</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Receptores heterodiméricos que integran el medio externo con el citoesqueleto.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">Un ancla con dos brazos (alfa y beta): la parte externa se agarra al fondo (ligando) y la interna se ata firmemente al barco (célula).</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">A.B.C.</span> &nbsp;Alfa · Beta · Citoesqueleto</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item"><sup>[1]</sup> Integrinas: Moléculas clave que "integran" señales de adhesión con respuestas biológicas.</div>
+    <div class="footnote-item"><sup>[2]</sup> Heterodímero: Estructura proteica compuesta por dos cadenas polipeptídicas diferentes.</div>
+  </div>
+  <div class="page-number">Página 16</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 17 — Funciones Clave de las Integrinas
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Integrinas</div>
+      <h1>Funciones Clave<br>de las <em>Integri</em>nas</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Roles Dinámicos e Inmunológicos</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>Las integrinas no son meros "pegamentos"; desempeñan <strong>roles dinámicos esenciales</strong> para la supervivencia y la función inmunológica del organismo.<sup class="ref">[3]</sup></p>
+
+    <div class="section-title">1. Adhesión y Migración</div>
+    <p>Median la unión estable necesaria para que los leucocitos detengan su rodamiento y atraviesen el endotelio. También regulan la <strong>proliferación y diferenciación celular</strong> al interactuar con la matriz.<sup class="ref">[3]</sup></p>
+
+    <div class="section-title">2. Señalización Celular</div>
+    <p>Actúan como <strong>transductores de señales</strong>, convirtiendo estímulos mecánicos externos en respuestas químicas internas (cambios en la expresión génica).<sup class="ref">[3]</sup></p>
+
+    <div class="section-title">3. Respuesta Inmunitaria Específica</div>
+    <p>Vitales para la interacción entre las <strong>Células Presentadoras de Antígeno (APC) y los Linfocitos T</strong>.<sup class="ref">[4]</sup> Sin integrinas como LFA-1, la comunicación del "puente inmunológico" fallaría.</p>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — El Rol Inmune</div>
+      <div class="triada-row">
+        <span class="triada-label">LFA-1</span>
+        <span class="triada-content">CD11a/CD18. Se une a ICAM-1. "Llave" para adhesión de neutrófilos y linfocitos.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">VLA-4</span>
+        <span class="triada-content">CD49d/CD29. Se une a VCAM-1. Fundamental para monocitos y linfocitos T de memoria.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">Las integrinas son el "apretón de manos" necesario para que una célula le pase información a otra.</span>
+      </div>
+    </div>
+
+    <div class="clinical">
+      <div class="clinical-title">▸ Relación Clínica</div>
+      <div class="clinical-name">Deficiencia de Adhesión Leucocitaria (LAD)</div>
+      <div class="clinical-row">
+        <span class="clinical-label">Mecanismo</span>
+        <span class="clinical-content">Trastorno genético donde faltan integrinas, impidiendo que los leucocitos lleguen a los focos infecciosos.<sup class="ref">[3]</sup></span>
+      </div>
+      <div class="clinical-row">
+        <span class="clinical-label">Medicamento</span>
+        <span class="clinical-content">Trasplante de médula ósea como tratamiento curativo.</span>
+      </div>
+      <div class="clinical-row">
+        <span class="clinical-label">Tríada Clínica</span>
+        <span class="clinical-content">Infecciones bacterianas recurrentes · Leucocitosis marcada · Retraso en la caída del cordón umbilical.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item"><sup>[3]</sup> Señalización: Capacidad de la célula para responder a estímulos mediante vías bioquímicas.</div>
+    <div class="footnote-item"><sup>[4]</sup> LFA-1: Lymphocyte Function-associated Antigen 1.</div>
+  </div>
+  <div class="page-number">Página 17</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 18 — Regulación de la Afinidad de las Integrinas
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Integrinas</div>
+      <h1>Regulación<br>de la <em>Afini</em>dad</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Señalización Inside-Out</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>Un aspecto único de las integrinas es que su capacidad de unión <strong>no es fija</strong>; se activa mediante un proceso llamado <strong>Señalización Inside-Out</strong>.<sup class="ref">[4]</sup></p>
+
+    <div class="section-title">Estados Conformacionales</div>
+
+    <div class="two-col">
+      <div>
+        <div class="sub-title">Estado Inactivo (Baja Afinidad)</div>
+        <ul class="styled-list">
+          <li>Molécula <strong>"doblada"</strong>.</li>
+          <li>Cabezas globulares cerca de la membrana.</li>
+          <li>No pueden unirse al ligando.<sup class="ref">[4]</sup></li>
+        </ul>
+      </div>
+      <div>
+        <div class="sub-title">Estado Activado (Alta Afinidad)</div>
+        <ul class="styled-list">
+          <li>Señal interna <strong>"endereza"</strong> la integrina.<sup class="ref">[5]</sup></li>
+          <li>Quimiocinas o antígenos activan el cambio.</li>
+          <li>Adhesión firme a ICAM-1 posible.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — Activación de Integrinas</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Cambio alostérico que extiende el dominio extracelular aumentando la avidez por el ligando.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">Un brazo robótico que está plegado (inactivo) y que de repente se estira y abre la mano (activado) para sujetar un objeto.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">I.D.E.A.</span> &nbsp;Inactiva-Doblada · Extendida-Activa</span>
+      </div>
+    </div>
+
+    <div class="section-title">Impacto en el Reclutamiento</div>
+    <p>Este cambio de afinidad es lo que permite la <strong>Detención Estable</strong>. Una vez activada, la integrina se une tan fuerte a ICAM-1 que el flujo sanguíneo ya no puede arrastrar al leucocito.<sup class="ref">[6, 7]</sup></p>
+
+    <div class="highlight-band">
+      <strong>Concepto clave:</strong> La activación Inside-Out es el puente entre la detección de quimiocinas (señal química externa) y la adhesión firme (respuesta mecánica al endotelio). Sin este paso, no hay diapédesis.
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item"><sup>[4]</sup> Inside-Out: Señalización de "dentro hacia fuera" que cambia el estado externo de la proteína.</div>
+    <div class="footnote-item"><sup>[5]</sup> Afinidad: Fuerza de atracción o unión entre un receptor y su ligando.</div>
+  </div>
+  <div class="page-number">Página 18</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 19 — Producción y Desencadenantes del Reclutamiento
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Reclutamiento</div>
+      <h1>Producción y<br><em>Desencade</em>nantes</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Orquestación Química del Reclutamiento</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>El reclutamiento de leucocitos no es espontáneo; requiere una <strong>orquestación química</strong> iniciada por el reconocimiento de señales de peligro.<sup class="ref">[6, 7]</sup></p>
+
+    <div class="section-title">Células Productoras de Quimiocinas</div>
+    <p>Las quimiocinas son secretadas por:<sup class="ref">[6]</sup></p>
+    <ul class="styled-list">
+      <li><strong>Leucocitos</strong> en respuesta a microbios.</li>
+      <li><strong>Células tisulares</strong> (endoteliales, fibroblastos) ante la inflamación.</li>
+      <li><strong>Linfocitos T activados</strong> durante la inmunidad adaptativa.</li>
+    </ul>
+
+    <div class="section-title">El Desencadenante Innato</div>
+    <p>Todo comienza cuando las <strong>células centinela</strong> (macrófagos, células dendríticas) detectan patógenos o tejido dañado.<sup class="ref">[7]</sup> Este reconocimiento libera <strong>IL-1 y TNF</strong>, que actúan como "alarmas" para el endotelio vascular.<sup class="ref">[6]</sup></p>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — La Cascada de Alerta</div>
+      <div class="triada-row">
+        <span class="triada-label">Reconocimiento</span>
+        <span class="triada-content">Captación de PAMPs/DAMPs por receptores de patrón (PRR).<sup class="ref">[8]</sup></span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Activación</span>
+        <span class="triada-content">Liberación de citocinas (IL-1, TNF) y quimiocinas.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">Los macrófagos son vigilantes que, al ver un intruso, tocan la sirena (citocinas) para que lleguen los refuerzos.</span>
+      </div>
+    </div>
+
+    <div class="highlight-band">
+      A medida que la respuesta evoluciona, la inflamación se <strong>refina</strong> para volverse más específica contra el invasor identificado, transitando de la respuesta innata a la adaptativa.<sup class="ref">[9]</sup>
+    </div>
+
+    <div class="clinical">
+      <div class="clinical-title">▸ Relevancia Clínica</div>
+      <div class="clinical-name">SIRS — Síndrome de Respuesta Inflamatoria Sistémica</div>
+      <div class="clinical-row">
+        <span class="clinical-label">Mecanismo</span>
+        <span class="clinical-content">Producción masiva y descontrolada de citocinas (tormenta de citocinas) ante un estímulo grave.</span>
+      </div>
+      <div class="clinical-row">
+        <span class="clinical-label">Tríada Clínica</span>
+        <span class="clinical-content">Fiebre o hipotermia · Taquicardia · Leucocitosis o leucopenia.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item"><sup>[6]</sup> IL-1 / TNF: Interleucina-1 y Factor de Necrosis Tumoral, potentes citocinas proinflamatorias.</div>
+    <div class="footnote-item"><sup>[9]</sup> Refinamiento: Transición de una respuesta general (innata) a una dirigida (adaptativa).</div>
+  </div>
+  <div class="page-number">Página 19</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 20 — Inmunidad Adaptativa
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Inmunidad Adaptativa</div>
+      <h1>Inmunidad<br><em>Adapta</em>tiva</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Evolución y Características</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>La Inmunidad Adaptativa es la forma de defensa más sofisticada, apareciendo recientemente en la evolución de los <strong>vertebrados con mandíbula</strong> (tiburones, humanos) hace aproximadamente <strong>360 millones de años</strong>.<sup class="ref">[10]</sup></p>
+
+    <div class="section-title">Pilares Definitorios</div>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>Pilar</th><th>Descripción</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Especificidad</strong></td>
+          <td>Capacidad de distinguir entre antígenos microbianos muy similares mediante receptores únicos (TCR y BCR).<sup class="ref">[10]</sup></td>
+        </tr>
+        <tr>
+          <td><strong>Aprendizaje y Memoria</strong></td>
+          <td>Genera una respuesta primaria (lenta) y, tras la reinfección, una respuesta secundaria mucho más rápida y potente.<sup class="ref">[10]</sup></td>
+        </tr>
+        <tr>
+          <td><strong>Diversidad</strong></td>
+          <td>Mediante la recombinación somática, crea millones de linfocitos con receptores distintos para casi cualquier molécula.<sup class="ref">[10]</sup></td>
+        </tr>
+        <tr>
+          <td><strong>Tolerancia</strong></td>
+          <td>Asegura que el ataque se dirija solo a lo ajeno y no a los tejidos sanos del huésped.<sup class="ref">[10]</sup></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — Inmunidad Específica</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Respuesta tardía (días/semanas) que se adapta al patógeno invasor.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">Si la innata es un antibiótico general, la adaptativa es una vacuna personalizada creada en tiempo real para un solo virus.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">T.A.M.</span> &nbsp;Tardía · Aprendizaje · Memoria</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item"><sup>[10]</sup> Respuesta Secundaria: Fase donde la exposición previa permite una eliminación inmediata del patógeno.</div>
+  </div>
+  <div class="page-number">Página 20</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 21 — La Interacción: El Puente Inmunológico
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Coordinación Innata-Adaptativa</div>
+      <h1>El Puente<br><em>Inmuno</em>lógico</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Coordinación entre los Dos Sistemas</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>La inmunidad innata y adaptativa <strong>no operan de forma aislada</strong>; existe una coordinación perfecta donde la respuesta innata proporciona las "Señales de Peligro" necesarias para activar el brazo adaptativo. Este proceso es vital para que los linfocitos reconozcan que el antígeno detectado representa una amenaza real.</p>
+
+    <div class="section-title">El Rol de la Célula Dendrítica (APC)</div>
+    <p>La Célula Dendrítica actúa como el <strong>mensajero principal</strong>. Tras capturar microbios invasores en los tejidos, procesa sus proteínas y viaja a través de los vasos linfáticos hacia el ganglio linfático. Allí, realiza la <strong>"Presentación de Antígenos"</strong> a los Linfocitos T CD4+ vírgenes, iniciando la respuesta adaptativa.</p>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — El Puente de Coordinación</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Activación de la inmunidad adaptativa mediante señales coestimuladoras y presentación de péptidos en el MHC-II.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">La célula dendrítica es un detective que lleva la "huella dactilar" del criminal al cuartel general para que las tropas de élite (linfocitos) salgan a buscarlo.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">A.P.C.</span> &nbsp;Antígeno Presentado a Célula T</span>
+      </div>
+    </div>
+
+    <div class="section-title">Reforzamiento y Optimización</div>
+    <p>Una vez activada, la inmunidad adaptativa <strong>refuerza y optimiza</strong> a la innata:</p>
+    <ul class="styled-list">
+      <li>Los <strong>Linfocitos T</strong> optimizan la capacidad de fagocitosis de los macrófagos.</li>
+      <li>Los <strong>Linfocitos B</strong> producen anticuerpos que marcan a los patógenos para un ataque celular potenciado.</li>
+    </ul>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item">Señales de Peligro: Estímulos químicos que indican lesión o infección, fundamentales para romper el estado de reposo de los linfocitos.</div>
+    <div class="footnote-item">APC (Antigen Presenting Cell): Células especializadas en mostrar antígenos a los linfocitos T.</div>
+  </div>
+  <div class="page-number">Página 21</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 22 — Tolerancia Inmunitaria
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Tolerancia</div>
+      <h1>Tolerancia<br><em>Inmuni</em>taria</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Reconocimiento de lo Propio</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>Una de las funciones más críticas del sistema inmunitario es <strong>distinguir entre las moléculas extrañas (ajenas) y las moléculas propias</strong> del organismo. Este fenómeno se conoce como <strong>Tolerancia Inmunitaria</strong>.</p>
+
+    <div class="section-title">Mecanismos de Reconocimiento</div>
+
+    <div class="two-col">
+      <div>
+        <div class="sub-title">Reconocimiento de lo Ajeno (No-Yo)</div>
+        <ul class="styled-list">
+          <li>Detecta y ataca microbios invasores.</li>
+          <li>Elimina células anormales o proteínas extrañas.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="sub-title">Tolerancia a lo Propio (Yo)</div>
+        <ul class="styled-list">
+          <li>Tolerancia <strong>central</strong>: eliminación en timo y médula ósea.</li>
+          <li>Tolerancia <strong>periférica</strong>: supresión en tejidos.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — El Filtro de Tolerancia</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Estado de falta de respuesta inmunitaria frente a antígenos propios, esencial para prevenir la autoinmunidad.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">El control de seguridad de un aeropuerto: si el pasajero tiene el pasaporte del país (marcador propio), pasa sin ser molestado. Si no lo tiene, es interceptado.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">S.O.S.</span> &nbsp;Selección · Omisión de ataque · Salud propia</span>
+      </div>
+    </div>
+
+    <div class="clinical">
+      <div class="clinical-title">▸ Relación Clínica</div>
+      <div class="clinical-name">Autoinmunidad: Fallo de Tolerancia</div>
+      <div class="clinical-row">
+        <span class="clinical-label">Mecanismo</span>
+        <span class="clinical-content">El sistema ataca al tejido propio, provocando lesiones en enfermedades como Lupus o Artritis Reumatoide.</span>
+      </div>
+      <div class="clinical-row">
+        <span class="clinical-label">Medicamento</span>
+        <span class="clinical-content">Inmunosupresores y moduladores de citocinas.</span>
+      </div>
+      <div class="clinical-row">
+        <span class="clinical-label">Tríada Clínica</span>
+        <span class="clinical-content">Presencia de autoanticuerpos · Inflamación crónica · Pérdida de función tisular.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item">Tolerancia Central: Proceso de eliminación de linfocitos autorreactivos durante su maduración en timo o médula ósea.</div>
+  </div>
+  <div class="page-number">Página 22</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 23 — Anatomía Inmune I: Órganos Linfoides Primarios
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Anatomía Inmune</div>
+      <h1>Órganos Linfoides<br><em>Prima</em>rios</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Origen y Maduración</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>El sistema inmune se organiza en <strong>Órganos Linfoides</strong>, clasificados según su función en la vida de los linfocitos.</p>
+
+    <div class="section-title">Órganos Primarios (Centrales)</div>
+    <p>Son los lugares donde las células inmunitarias se <strong>originan y alcanzan su madurez funcional</strong>:</p>
+
+    <div class="two-col">
+      <div>
+        <div class="sub-title">Médula Ósea</div>
+        <ul class="styled-list">
+          <li>Tejido donde ocurre la <strong>hematopoyesis</strong> (formación de todas las células sanguíneas).</li>
+          <li>Sitio principal de generación de linfocitos.</li>
+          <li>Lugar de <strong>maduración de los Linfocitos B</strong>.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="sub-title">Timo</div>
+        <ul class="styled-list">
+          <li>Situado en el <strong>tórax superior</strong>.</li>
+          <li>Sitio exclusivo para el desarrollo de las <strong>células T</strong>.</li>
+          <li>Aquí los linfocitos T adquieren su receptor TCR y aprenden la tolerancia a lo propio.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — Órganos Primarios</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Microambientes especializados para la linfopoyesis y la adquisición de la competencia inmunológica.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">Son las "fábricas y academias militares": la médula fabrica los soldados, y el timo es la escuela de entrenamiento especializado para las fuerzas T.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">M.T.</span> &nbsp;Médula = B &nbsp;·&nbsp; Timo = T</span>
+      </div>
+    </div>
+
+    <div class="clinical">
+      <div class="clinical-title">▸ Observación Clínica</div>
+      <div class="clinical-name">Aplasia de Médula Ósea</div>
+      <div class="clinical-row">
+        <span class="clinical-label">Mecanismo</span>
+        <span class="clinical-content">Un fallo en la médula ósea interrumpe la hematopoyesis, dejando al cuerpo sin defensas (leucopenia) y sin transporte de oxígeno (anemia).</span>
+      </div>
+      <div class="clinical-row">
+        <span class="clinical-label">Medicamento</span>
+        <span class="clinical-content">Trasplante de médula ósea / células madre hematopoyéticas.</span>
+      </div>
+      <div class="clinical-row">
+        <span class="clinical-label">Tríada Clínica</span>
+        <span class="clinical-content">Anemia · Leucopenia · Trombocitopenia (pancitopenia).</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item">Hematopoyesis: Del griego "hema" (sangre) y "poiesis" (creación). Proceso de formación de células sanguíneas.</div>
+  </div>
+  <div class="page-number">Página 23</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 24 — Anatomía Inmune II: Órganos Linfoides Secundarios
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Anatomía Inmune</div>
+      <h1>Órganos Linfoides<br><em>Secunda</em>rios</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Activación y Filtrado Antigénico</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>Los Órganos Secundarios (periféricos) son los escenarios donde se <strong>inician realmente las respuestas inmunitarias</strong> frente a los antígenos.</p>
+
+    <div class="section-title">Sitios de Activación y Filtrado</div>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>Órgano</th><th>Función Principal</th><th>Vigilancia</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Ganglios Linfáticos</strong></td>
+          <td>Estaciones de vigilancia donde se activan respuestas a antígenos en la linfa.</td>
+          <td>Linfa local</td>
+        </tr>
+        <tr>
+          <td><strong>Bazo</strong></td>
+          <td>Filtra la sangre; atrapa y elimina antígenos de origen sanguíneo y destruye eritrocitos viejos.</td>
+          <td>Sangre (autopista)</td>
+        </tr>
+        <tr>
+          <td><strong>MALT</strong></td>
+          <td>Tejido linfoide en tracto digestivo y respiratorio. Desencadena respuestas IgA para proteger barreras epiteliales.</td>
+          <td>Mucosas (fronteras)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — Órganos Secundarios</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Tejidos organizados para optimizar el encuentro entre antígenos, APCs y linfocitos maduros.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">Son las "comisarías de barrio": el ganglio vigila el muelle local (linfa), el bazo vigila la autopista principal (sangre) y el MALT vigila las fronteras (mucosas).</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">G.B.M.</span> &nbsp;Ganglios · Bazo · MALT</span>
+      </div>
+    </div>
+
+    <p>En estos órganos, los linfocitos T y B se organizan en <strong>zonas específicas</strong> (folículos y zonas T) para facilitar su activación y diferenciación en células efectoras.</p>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item">Linfa: Líquido transparente que recorre los vasos linfáticos y transporta antígenos desde los tejidos a los ganglios.</div>
+    <div class="footnote-item">MALT: Mucosa-Associated Lymphoid Tissue. Incluye las amígdalas, las placas de Peyer y el BALT.</div>
+  </div>
+  <div class="page-number">Página 24</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 25 — Resumen Comparativo
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Síntesis Final</div>
+      <h1>Resumen<br><em>Compara</em>tivo</h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Innata vs. Adaptativa</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <p>Para concluir el estudio técnico, comparamos las herramientas de la inmunidad innata frente a la adaptativa:</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Componente</th>
+          <th>Inmunidad Innata</th>
+          <th>Inmunidad Adaptativa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Barreras</strong></td>
+          <td>Piel, mucosas, cilios, moco.</td>
+          <td>Linfocitos en epitelios, anticuerpos IgA.</td>
+        </tr>
+        <tr>
+          <td><strong>Células</strong></td>
+          <td>Fagocitos (Neutrófilos, Macrófagos), NK, Dendríticas.</td>
+          <td>Linfocitos T (CD4, CD8) y Linfocitos B.</td>
+        </tr>
+        <tr>
+          <td><strong>Moléculas</strong></td>
+          <td>Complemento, Citocinas (TNF, IL-1), Defensinas.</td>
+          <td>Anticuerpos (Inmunoglobulinas), Citocinas específicas.</td>
+        </tr>
+        <tr>
+          <td><strong>Velocidad</strong></td>
+          <td>Minutos a horas.</td>
+          <td>Días a semanas (respuesta primaria).</td>
+        </tr>
+        <tr>
+          <td><strong>Especificidad</strong></td>
+          <td>PAMPs / patrones conservados.</td>
+          <td>Antígenos específicos (TCR / BCR).</td>
+        </tr>
+        <tr>
+          <td><strong>Memoria</strong></td>
+          <td>Limitada / Nula.</td>
+          <td>Sí (respuesta secundaria potente).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="triada">
+      <div class="triada-title">▲ Tríada de Memoria — El Arsenal del Huésped</div>
+      <div class="triada-row">
+        <span class="triada-label">Definición</span>
+        <span class="triada-content">Integración de barreras físicas, células efectoras y moléculas solubles para la defensa.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Analogía Visual</span>
+        <span class="triada-content">El cuerpo es un castillo: la innata son los muros y guardias fijos; la adaptativa es el ejército de élite que aprende las tácticas del enemigo.</span>
+      </div>
+      <div class="triada-row">
+        <span class="triada-label">Mnemotecnia</span>
+        <span class="triada-content"><span class="mnemotecnia">C.C.M.</span> &nbsp;Células · Citocinas · Memoria</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnotes">
+    <div class="footnote-item">NK (Natural Killer): Linfocitos de la inmunidad innata activos contra células tumorales e infectadas por virus.</div>
+    <div class="footnote-item">Complemento: Sistema de proteínas plasmáticas que causa lisis y señalización celular.</div>
+  </div>
+  <div class="page-number">Página 25</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 26 — CUESTIONARIO
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Evaluación</div>
+      <h1>Cuestio<em>nario</em></h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">20 preguntas de consolidación</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <div class="sub-title" style="margin-bottom:3mm;">Instrucciones: Elija la alternativa correcta (A–D) para cada ítem.</div>
+
+    <ol style="list-style:decimal; padding-left:5mm; font-size:9.5pt; line-height:1.8;">
+      <li>El término <em>Immunitas</em> en la Roma Antigua hacía referencia a:<br>
+        A) Una enfermedad infecciosa &nbsp; B) La exención legal de senadores &nbsp; C) Un medicamento &nbsp; D) Un tipo de inflamación</li>
+
+      <li>La mnemotecnia P.E.C. en inmunología significa:<br>
+        A) Patógeno, Enfermedad, Cura &nbsp; B) Protección, Especializada, Coordinada &nbsp; C) Plasma, Enzima, Complemento &nbsp; D) Pus, Edema, Calor</li>
+
+      <li>La mnemotecnia V.A.T. clasifica los estímulos de la respuesta inmunitaria en:<br>
+        A) Virus, Anticuerpos, Toxinas &nbsp; B) Vacunas, Alérgenos, Tumores &nbsp; C) Virus/Bacterias, Alérgenos, Tumores &nbsp; D) Vasos, Actina, Talina</li>
+
+      <li>El signo cardinal de la inflamación añadido por Virchow es:<br>
+        A) Calor &nbsp; B) Rubor &nbsp; C) Edema &nbsp; D) Pérdida de función</li>
+
+      <li>En la inflamación aguda predominan:<br>
+        A) Macrófagos &nbsp; B) Linfocitos T &nbsp; C) Neutrófilos &nbsp; D) Células NK</li>
+
+      <li>El sufijo médico <em>-itis</em> indica:<br>
+        A) Infección viral &nbsp; B) Inflamación de un tejido u órgano &nbsp; C) Tumor benigno &nbsp; D) Deficiencia enzimática</li>
+
+      <li>La inflamación serosa se caracteriza por:<br>
+        A) Exudado rico en fibrina &nbsp; B) Presencia de pus &nbsp; C) Exudado líquido pobre en proteínas &nbsp; D) Necrosis masiva</li>
+
+      <li>Las pseudomembranas son características de la inflamación:<br>
+        A) Serosa &nbsp; B) Purulenta &nbsp; C) Fibrinosa &nbsp; D) Hemorrágica</li>
+
+      <li>Un absceso se define como:<br>
+        A) Pus difuso en tejidos &nbsp; B) Pus en cavidades &nbsp; C) Colección localizada de pus con cápsula &nbsp; D) Pérdida de sustancia en mucosa</li>
+
+      <li>La secuencia correcta del reclutamiento leucocitario es:<br>
+        A) Quimiotaxis → Rodamiento → Adhesión → Diapédesis<br>
+        B) Rodamiento → Activación → Detención → Transmigración<br>
+        C) Adhesión → Rodamiento → Quimiotaxis → Diapédesis<br>
+        D) Transmigración → Adhesión → Rodamiento → Activación</li>
+
+      <li>La Selectina P se activa rápidamente por:<br>
+        A) TNF e IL-1 &nbsp; B) Histamina o trombina &nbsp; C) ICAM-1 &nbsp; D) Fibrinógeno</li>
+
+      <li>La integrina LFA-1 (CD11a/CD18) se une al ligando endotelial:<br>
+        A) VCAM-1 &nbsp; B) Sialil Lewis X &nbsp; C) ICAM-1 &nbsp; D) GlyCAM-1</li>
+
+      <li>Las quimiocinas CXC con motivo ELR atraen principalmente:<br>
+        A) Monocitos &nbsp; B) Linfocitos T &nbsp; C) Neutrófilos &nbsp; D) Células NK</li>
+
+      <li>Los receptores de quimiocinas pertenecen a la superfamilia:<br>
+        A) Receptores tirosina quinasa &nbsp; B) GPCR (7 dominios transmembrana) &nbsp; C) Receptores nucleares &nbsp; D) Canales iónicos</li>
+
+      <li>Los correceptores CCR5 y CXCR4 son relevantes clínicamente porque:<br>
+        A) Causan alergias &nbsp; B) El VIH los usa para entrar en linfocitos T &nbsp; C) Activan el complemento &nbsp; D) Producen IgA</li>
+
+      <li>La Inmunidad Innata se distingue de la Adaptativa porque:<br>
+        A) Actúa en semanas &nbsp; B) Reconoce PAMPs y carece de memoria significativa &nbsp; C) Utiliza anticuerpos &nbsp; D) Depende de linfocitos B</li>
+
+      <li>Las células NK eliminan células dianas cuando estas:<br>
+        A) Expresan muchos MHC-I &nbsp; B) No muestran MHC-I correctamente &nbsp; C) Producen IgA &nbsp; D) Liberan histamina</li>
+
+      <li>El proceso de señalización Inside-Out en integrinas implica:<br>
+        A) Señales extracelulares que activan receptores nucleares<br>
+        B) Señales intracelulares que cambian la conformación extracelular de la integrina<br>
+        C) Degradación de selectinas<br>
+        D) Liberación de pus</li>
+
+      <li>Los Órganos Linfoides Primarios son:<br>
+        A) Bazo y ganglios linfáticos &nbsp; B) MALT y amígdalas &nbsp; C) Médula ósea y timo &nbsp; D) Hígado y páncreas</li>
+
+      <li>La mnemotecnia G.B.M. resume los órganos linfoides secundarios como:<br>
+        A) Ganglios, Bazo, MALT &nbsp; B) Glóbulos, Bacterias, Macrófagos &nbsp; C) Granulocitos, Basófilos, Mastocitos &nbsp; D) Ganglio, Bronquio, Médula</li>
+    </ol>
+
+  </div>
+
+  <div class="page-number">Página 26</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA 27 — GABARITO
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="header-left">
+      <div class="subject-tag">Inmunología · Evaluación</div>
+      <h1>Gaba<em>rito</em></h1>
+    </div>
+    <div class="header-right">
+      <div class="author">ASCH</div>
+      <div class="subtitle">Respuestas y Justificaciones</div>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <table class="data-table">
+      <thead>
+        <tr><th>#</th><th>Respuesta</th><th>Justificación</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1</strong></td><td><strong>B</strong></td><td>La <em>Immunitas</em> romana era la exención legal de senadores en ejercicio.</td></tr>
+        <tr><td><strong>2</strong></td><td><strong>B</strong></td><td>P.E.C. = Protección, Especializada, Coordinada (tríada de la inmunología).</td></tr>
+        <tr><td><strong>3</strong></td><td><strong>C</strong></td><td>V.A.T. = Virus/Bacterias, Alérgenos, Tumores (tres categorías de estímulos).</td></tr>
+        <tr><td><strong>4</strong></td><td><strong>D</strong></td><td>Virchow añadió la pérdida de función (<em>functio laesa</em>) a los cuatro signos clásicos.</td></tr>
+        <tr><td><strong>5</strong></td><td><strong>C</strong></td><td>En inflamación aguda (hasta 15 días) predominan los neutrófilos.</td></tr>
+        <tr><td><strong>6</strong></td><td><strong>B</strong></td><td>-itis indica inflamación de un tejido u órgano (amigdalitis, traqueítis…).</td></tr>
+        <tr><td><strong>7</strong></td><td><strong>C</strong></td><td>La inflamación serosa produce exudado acuoso, pobre en proteínas (C.A.P.).</td></tr>
+        <tr><td><strong>8</strong></td><td><strong>C</strong></td><td>Las pseudomembranas (fibrina + necrosis) son el sello de la inflamación fibrinosa.</td></tr>
+        <tr><td><strong>9</strong></td><td><strong>C</strong></td><td>El absceso es una colección localizada de pus rodeada por una cápsula de tejido.</td></tr>
+        <tr><td><strong>10</strong></td><td><strong>B</strong></td><td>R.A.D.T.: Rodamiento → Activación → Detención → Transmigración.</td></tr>
+        <tr><td><strong>11</strong></td><td><strong>B</strong></td><td>Selectina P se activa en minutos por histamina/trombina (preformada en gránulos).</td></tr>
+        <tr><td><strong>12</strong></td><td><strong>C</strong></td><td>LFA-1 (CD11a/CD18) se une a ICAM-1 e ICAM-2 en el endotelio.</td></tr>
+        <tr><td><strong>13</strong></td><td><strong>C</strong></td><td>Las CXC con motivo ELR son el principal imán de neutrófilos (ej. IL-8/CXCL8).</td></tr>
+        <tr><td><strong>14</strong></td><td><strong>B</strong></td><td>Los receptores de quimiocinas son GPCR con 7 dominios transmembrana (7-G).</td></tr>
+        <tr><td><strong>15</strong></td><td><strong>B</strong></td><td>CCR5 y CXCR4 son correceptores de entrada del VIH en linfocitos T y macrófagos.</td></tr>
+        <tr><td><strong>16</strong></td><td><strong>B</strong></td><td>La innata reconoce PAMPs (patrones comunes) y no genera memoria inmunológica significativa.</td></tr>
+        <tr><td><strong>17</strong></td><td><strong>B</strong></td><td>NK elimina células que no expresan MHC-I correctamente ("missing self").</td></tr>
+        <tr><td><strong>18</strong></td><td><strong>B</strong></td><td>Inside-Out: señales intracelulares cambian la conformación extracelular de la integrina (I.D.E.A.).</td></tr>
+        <tr><td><strong>19</strong></td><td><strong>C</strong></td><td>Médula ósea (B) y Timo (T) son los órganos primarios (M.T.).</td></tr>
+        <tr><td><strong>20</strong></td><td><strong>A</strong></td><td>G.B.M. = Ganglios, Bazo, MALT (los tres órganos linfoides secundarios).</td></tr>
+      </tbody>
+    </table>
+
+    <div class="highlight-band" style="margin-top:5mm;">
+      <strong>Puntuación:</strong> &nbsp;20–18 ✦ Excelente &nbsp;|&nbsp; 17–14 ✦ Bueno &nbsp;|&nbsp; 13–10 ✦ Revisar tríadas &nbsp;|&nbsp; &lt;10 ✦ Releer el material completo
+    </div>
+
+  </div>
+
+  <div class="page-number">Página 27</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PÁGINA DE CIERRE
+     ══════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="cover-page" style="justify-content:center; align-items:center; text-align:center; gap:0;">
+
+    <div style="z-index:1; max-width:140mm;">
+      <div class="cover-eyebrow" style="text-align:center; margin-bottom:6mm;">Material Completo · Inmunología</div>
+
+      <div class="cover-title" style="font-size:38pt; line-height:1.05; margin-bottom:5mm;">
+        Fin del<br><em>Resumen</em>
+      </div>
+
+      <hr class="cover-rule" style="margin:0 auto 6mm auto;">
+
+      <div class="cover-subtitle" style="text-align:center; margin:0 auto; font-size:11pt;">
+        Este documento cubre el 100% de los conceptos de la fuente original: desde la definición de Inmunología hasta los órganos linfoides secundarios, incluyendo inflamación, reclutamiento leucocitario, selectinas, integrinas, quimiocinas, inmunidad innata y adaptativa, y tolerancia inmunitaria.
+      </div>
+
+      <div style="margin-top:10mm; display:grid; grid-template-columns:1fr 1fr 1fr; gap:4mm;">
+        <div class="cover-pillar">
+          <div class="cover-pillar-n">27</div>
+          <div class="cover-pillar-label">Páginas totales</div>
+        </div>
+        <div class="cover-pillar">
+          <div class="cover-pillar-n">20</div>
+          <div class="cover-pillar-label">Preguntas de evaluación</div>
+        </div>
+        <div class="cover-pillar">
+          <div class="cover-pillar-n">∞</div>
+          <div class="cover-pillar-label">Tríadas de memoria</div>
+        </div>
+      </div>
+
+      <div style="margin-top:10mm; font-family:'JetBrains Mono',monospace; font-size:8px; color:rgba(247,242,232,0.4); letter-spacing:2px; text-transform:uppercase;">
+        Autor: Adriel Rocha Schauren &nbsp;·&nbsp; Compilado por ASCH
+      </div>
+    </div>
+
+  </div>
+  <div class="page-number" style="color:var(--gold);">Fin</div>
+</div>
+
+</body>
+</html>
